@@ -1,16 +1,26 @@
 import pandas as pd
+from pandas import DataFrame
 
-df = pd.read_csv("hotels.csv")
+df: DataFrame = pd.read_csv("hotels.csv", dtype={'id':str})
+
 
 class Hotel:
 	def __init__(self, h_id):
-		pass
+		self.h_id = h_id
 	
 	def book(self):
-		pass
+		"""Books a hotel by changing its availability to no."""
+		df.loc[df['id'] == self.h_id, "available"] = "no"
+		df.to_csv("hotels.csv", index=False)
+		
 	
 	def available(self):
-		pass
+		"""Check is hotel is available to book."""
+		availability = df.loc[df["id"] == self.h_id, "available"].squeeze()
+		if availability == "yes":
+			return True
+		else:
+			return False
 
 
 class ReservationTicket:
